@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#00665c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AgriCom 713106">
+  <meta name="description" content="สื่อการเรียนรู้และใบงานกลุ่มออนไลน์ รายวิชา 713106-167 คอมพิวเตอร์และเทคโนโลยีสารสนเทศเพื่อการสื่อสารทางการเกษตร มหาวิทยาลัยศิลปากร">
+  <title>713106-167 สื่อการเรียนรู้และใบงานกลุ่ม | มหาวิทยาลัยศิลปากร</title>
+  <link id="pwa-manifest" rel="manifest">
+  <link id="pwa-icon" rel="icon" type="image/svg+xml">
+  <style>
+    :root {
+      --su-green: #00665c;
+      --su-green-dark: #004b43;
+      --su-green-soft: #eaf4f2;
+      --su-gold: #b8862d;
+      --su-gold-soft: #fbf5e8;
+      --bg-page: #f6f7f4;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --border: #d8e2df;
+      --shadow: 0 2px 14px rgba(0, 75, 67, 0.07);
+      --radius: 12px;
+      --font-scale: 1;
+      --print-box-min-height: 110px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Sarabun', 'TH Sarabun New', 'Noto Sans Thai', 'Leelawadee UI', Tahoma, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      padding-bottom: 4rem;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--su-green-dark) 0%, var(--su-green) 100%);
+      color: #ffffff;
+      padding: 1.35rem 1.25rem 1.5rem;
+      border-bottom: 4px solid var(--su-gold);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.32rem 0.7rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .app-title {
+      font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.25rem;
+    }
+
+    .app-subtitle {
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+
+    /* Navigation Tabs */
+    .tab-bar-wrap {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .tab-bar {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0.45rem 0.75rem;
+      gap: 0.4rem;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.58rem 0.95rem;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background: var(--su-green-soft);
+      color: var(--su-green-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--su-green);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 102, 92, 0.22);
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-btn.active .step-pill {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1040px;
+      margin: 1.25rem auto;
+      padding: 0 1rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 2px solid var(--su-green-soft);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--su-green-dark);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-top: 0.2rem;
+    }
+
+    /* Status & Progress Strip */
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--su-gold);
+      border-radius: 10px;
+      padding: 0.75rem 1.1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .progress-bar {
+      width: 130px;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--su-green);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Paper Reader Section */
+    .paper-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      background: var(--su-green-soft);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.15rem;
+      align-items: center;
+    }
+
+    .form-select, .form-input, .form-textarea {
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-select:focus, .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--su-green);
+      box-shadow: 0 0 0 3px rgba(0, 102, 92, 0.14);
+    }
+
+    .paper-article {
+      background: #fcfcfa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+    }
+
+    .paper-meta {
+      background: var(--su-gold-soft);
+      border-left: 4px solid var(--su-gold);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.1rem;
+      font-size: 0.93rem;
+    }
+
+    .paper-section-title {
+      font-weight: 700;
+      color: var(--su-green-dark);
+      margin: 1rem 0 0.45rem;
+      font-size: 1.02rem;
+    }
+
+    .paper-list {
+      padding-left: 1.35rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .instructor-drawer {
+      margin-top: 1rem;
+      border: 1px dashed var(--su-gold);
+      background: #fffdf8;
+      border-radius: 10px;
+      padding: 1rem;
+      display: none;
+    }
+
+    .instructor-drawer.open {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--su-green);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--su-green-dark);
+    }
+
+    .btn-gold {
+      background: var(--su-gold);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover {
+      background: #9f7222;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--su-green-dark);
+      border-color: var(--su-green);
+    }
+
+    .btn-outline:hover {
+      background: var(--su-green-soft);
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .btn-danger-outline:hover {
+      background: #fef2f2;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.78rem;
+      font-size: 0.86rem;
+    }
+
+    /* Team Form Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    .member-card {
+      background: #f9fbfa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .member-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      font-weight: 700;
+      color: var(--su-green-dark);
+      font-size: 0.95rem;
+    }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.3fr;
+      gap: 0.75rem;
+    }
+
+    /* Worksheet Questions */
+    .ws-item {
+      margin-bottom: 1.45rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #edf2f0;
+    }
+
+    .ws-item:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .ws-q-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--su-green-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .ws-q-guide {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-textarea {
+      min-height: 115px;
+      resize: vertical;
+      line-height: 1.68;
+    }
+
+    .ws-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    /* Rubric Table */
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th {
+      background: var(--su-green-dark);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+
+    .rubric-cell {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .rubric-cell:hover {
+      background: #f1f8f6;
+    }
+
+    .rubric-cell.selected {
+      background: var(--su-green-soft);
+      outline: 2px solid var(--su-green);
+      outline-offset: -2px;
+      font-weight: 600;
+    }
+
+    .score-summary-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: var(--su-green-soft);
+      border: 1px solid #b8d8d2;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 0.75rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Official Print Layout (Hidden on Screen, Visible on Print/PDF) */
+    .print-sheet {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .member-grid {
+        grid-template-columns: 1fr;
+      }
+      .paper-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 15mm 16mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: 'TH Sarabun New', 'Sarabun', Tahoma, sans-serif !important;
+        font-size: 14pt !important;
+        line-height: 1.45 !important;
+        padding: 0 !important;
+      }
+
+      .app-header, .tab-bar-wrap, .main-container, .toast {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        width: 100%;
+      }
+
+      .print-header {
+        text-align: center;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+
+      .print-header h1 {
+        font-size: 16pt;
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+
+      .print-header p {
+        font-size: 13pt;
+      }
+
+      .print-meta-table, .print-rubric-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+        min-width: 0 !important;
+      }
+
+      .print-meta-table th, .print-meta-table td,
+      .print-rubric-table th, .print-rubric-table td {
+        border: 1px solid #333333 !important;
+        padding: 5px 8px !important;
+        font-size: 13pt !important;
+        background: transparent !important;
+        color: #000000 !important;
+      }
+
+      .print-meta-table th, .print-rubric-table th {
+        background: #f0f0f0 !important;
+        font-weight: 700;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-q-block {
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+      }
+
+      .print-q-title {
+        font-weight: 700;
+        font-size: 14pt;
+        margin-bottom: 4px;
+      }
+
+      .print-answer-box {
+        border: 1px solid #555555;
+        border-radius: 4px;
+        padding: 8px 10px;
+        min-height: var(--print-box-min-height);
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        font-size: 13.5pt;
+      }
+
+      .print-answer-box.empty-lines {
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 26px,
+          #cbd5e1 27px
+        );
+      }
+
+      .print-sign-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 16px;
+        page-break-inside: avoid;
+        font-size: 13pt;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <span class="course-badge">รหัสวิชา 713106-167 • ภาคการศึกษา 2/2569 • สัปดาห์ที่ 1</span>
+        <div class="header-actions">
+          <button type="button" class="btn-ghost" onclick="changeFontScale(-0.08)">ก-</button>
+          <button type="button" class="btn-ghost" onclick="changeFontScale(0.08)">ก+</button>
+          <button type="button" class="btn-ghost" onclick="toggleTeacherDrawer()">ตั้งค่าผู้สอน</button>
+          <button type="button" class="btn-ghost" onclick="printWorksheet()">พิมพ์ PDF</button>
+        </div>
+      </div>
+      <h1 class="app-title">คอมพิวเตอร์และเทคโนโลยีสารสนเทศเพื่อการสื่อสารทางการเกษตร</h1>
+      <p class="app-subtitle">สื่อประกอบการสอน บทความวิชาการ และใบงานกิจกรรมกลุ่ม • คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <div class="tab-bar-wrap">
+    <nav class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="tab-lesson" onclick="switchTab('tab-lesson', this)">
+        <span class="step-pill">1</span> บทเรียนและอ่านเปเปอร์
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-team" onclick="switchTab('tab-team', this)">
+        <span class="step-pill">2</span> ข้อมูลกลุ่ม (3–4 คน)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-worksheet" onclick="switchTab('tab-worksheet', this)">
+        <span class="step-pill">3</span> กรอกใบงานกิจกรรม
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-submit" onclick="switchTab('tab-submit', this)">
+        <span class="step-pill">4</span> เกณฑ์คะแนน พิมพ์ PDF & ส่งงาน
+      </button>
+    </nav>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+
+    <!-- Auto-save & Progress Bar -->
+    <div class="status-strip">
+      <div>
+        <strong id="statusGroupLabel">กลุ่มที่ยังไม่ได้ระบุชื่อ</strong>
+        <span style="color:var(--text-sub);" id="saveIndicator"> • ระบบบันทึกข้อมูลอัตโนมัติในเครื่องนี้</span>
+      </div>
+      <div class="progress-wrap">
+        <span style="font-weight:600; color:var(--su-green-dark);" id="progressText">ความคืบหน้า 0%</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <!-- Instructor Quick Settings Drawer -->
+    <div class="instructor-drawer" id="instructorDrawer">
+      <h3 style="color:var(--su-green-dark); font-size:1.05rem; margin-bottom:0.5rem;">แผงควบคุมสำหรับอาจารย์ผู้สอน (ตั้งค่าห้องเรียนและลิงก์ส่งงาน)</h3>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">ลิงก์ Google Form สำหรับให้นักศึกษาส่งไฟล์ PDF ของกลุ่ม</label>
+          <input type="url" id="cfgFormUrl" class="form-input" placeholder="วางลิงก์ https://forms.gle/... ของรายวิชา" oninput="saveInstructorConfig()">
+        </div>
+        <div>
+          <label class="field-label">ความสูงช่องว่างใบงานเมื่อสั่งพิมพ์ PDF (สำหรับเผื่อเขียนด้วยมือ)</label>
+          <select id="cfgPrintSpace" class="form-select" onchange="saveInstructorConfig()">
+            <option value="95px">กะทัดรัด (เหมาะสำหรับกลุ่มที่พิมพ์คำตอบในแอปครบแล้ว)</option>
+            <option value="140px" selected>มาตรฐาน (พอดีทั้งพิมพ์คำตอบและเผื่อเขียนเพิ่ม)</option>
+            <option value="200px">เว้นที่ว่างกว้างพิเศษ (สำหรับพิมพ์ใบงานเปล่าแจกเขียนในห้อง)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:0.5rem;">
+        <div>
+          <label class="field-label">เพิ่มบทความ/เปเปอร์ใหม่เข้าในรายการสอนสด (ชื่อเรื่องและแหล่งที่มา)</label>
+          <input type="text" id="customPaperTitle" class="form-input" placeholder="เช่น การประยุกต์ใช้เทคโนโลยีดิจิทัลของเกษตรกรรุ่นใหม่ (2568)">
+        </div>
+        <div>
+          <label class="field-label">ลิงก์อ่านบทความฉบับเต็ม (URL)</label>
+          <input type="url" id="customPaperUrl" class="form-input" placeholder="https://so01.tci-thaijo.org/...">
+        </div>
+      </div>
+      <div style="margin-bottom:0.75rem;">
+        <label class="field-label">เนื้อหาสรุปหรือประเด็นสำคัญของบทความใหม่ (ให้นักศึกษาอ่านในแอปได้ทันที)</label>
+        <textarea id="customPaperBody" class="form-textarea" style="min-height:80px;" placeholder="วางบทคัดย่อหรือสรุปสาระสำคัญที่ต้องการให้นักศึกษาอ่านประกอบในคาบ..."></textarea>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="addCustomPaper()">เพิ่มบทความเข้าตัวเลือก</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleTeacherDrawer()">ปิดแผงตั้งค่า</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: บทเรียนและอ่านเปเปอร์ -->
+    <section id="tab-lesson" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">สาระการเรียนรู้สัปดาห์ที่ 1 : ปฐมนิเทศรายวิชาและการส่งเสริมการเกษตรยุคดิจิทัล</h2>
+            <p class="card-desc">บรรยาย: วันอังคาร 08:30–10:25 น. (ว.1305) | ปฏิบัติการ: วันพฤหัสบดี 09:25–12:05 น. (Lab Com)</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('tab-team', document.querySelector('[data-tab=tab-team]'))">ไปหน้ากรอกชื่อกลุ่ม →</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:0.85rem; margin-bottom:1.25rem;">
+          <div style="background:#f8faf9; border:1px solid var(--border); border-radius:9px; padding:0.9rem;">
+            <strong style="color:var(--su-green-dark); display:block; margin-bottom:0.25rem;">โครงสร้างรายวิชา 3 (2-3-4)</strong>
+            <span style="font-size:0.9rem; color:var(--text-sub);">บรรยาย 30 ชม. • ปฏิบัติ 45 ชม. • ศึกษาด้วยตนเอง 60 ชม.</span>
+          </div>
+          <div style="background:#f8faf9; border:1px solid var(--border); border-radius:9px; padding:0.9rem;">
+            <strong style="color:var(--su-green-dark); display:block; margin-bottom:0.25rem;">สัดส่วนการประเมินผล 100%</strong>
+            <span style="font-size:0.9rem; color:var(--text-sub);">เข้าเรียน 10% • ใบงาน/โครงงานกลุ่ม 30% • กลางภาค 30% • ปลายภาค 30%</span>
+          </div>
+          <div style="background:#f8faf9; border:1px solid var(--border); border-radius:9px; padding:0.9rem;">
+            <strong style="color:var(--su-green-dark); display:block; margin-bottom:0.25rem;">รูปแบบกิจกรรมกลุ่ม</strong>
+            <span style="font-size:0.9rem; color:var(--text-sub);">กลุ่มละ 3–4 คน แบ่งหน้าที่ชัดเจน เรียนรู้และทำใบงานจบในคาบ</span>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.06rem; color:var(--su-green-dark); margin-bottom:0.65rem;">บทความวิชาการประกอบการเรียนรู้ (เลือกอ่านในแอปได้ทันที หรือเปิดลิงก์ต้นฉบับ)</h3>
+        
+        <div class="paper-toolbar">
+          <div>
+            <label class="field-label" for="paperSelector" style="margin-bottom:0.25rem;">เลือกบทความวิชาการ (ผู้สอนเลือกเปิดสอนตามลำดับสัปดาห์ได้)</label>
+            <select id="paperSelector" class="form-select" onchange="renderSelectedPaper()"></select>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-self:end;">
+            <a id="paperExternalLink" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">เปิดอ่านต้นฉบับภายนอก ↗</a>
+          </div>
+        </div>
+
+        <article class="paper-article" id="paperReaderBox"></article>
+
+        <div style="margin-top:1.15rem; text-align:right;">
+          <button type="button" class="btn btn-primary" onclick="switchTab('tab-team', document.querySelector('[data-tab=tab-team]'))">ขั้นตอนถัดไป : กรอกข้อมูลสมาชิกกลุ่ม →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ข้อมูลกลุ่ม 3-4 คน -->
+    <section id="tab-team" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">ข้อมูลกลุ่มปฏิบัติการ (สมาชิกกลุ่มละ 3–4 คน)</h2>
+            <p class="card-desc">กรอกข้อมูลให้ครบถ้วน รายชื่อและรหัสนักศึกษาจะถูกจัดลงหัวกระดาษใบงาน PDF อัตโนมัติ</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportGroupJson()">สำรองข้อมูลกลุ่ม (.json)</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="groupNumber">กลุ่มที่ / ชื่อกลุ่ม *</label>
+            <input type="text" id="groupNumber" class="form-input" placeholder="เช่น กลุ่มที่ 1 เกษตรดิจิทัลชะอำ" oninput="saveAllData()">
+          </div>
+          <div>
+            <label class="field-label" for="groupTopic">ประเด็นการเกษตรหรือพืช/สัตว์ที่กลุ่มสนใจ *</label>
+            <input type="text" id="groupTopic" class="form-input" placeholder="เช่น การปลูกมะม่วงน้ำดอกไม้และไม้ผลในพื้นที่เพชรบุรี" oninput="saveAllData()">
+          </div>
+        </div>
+
+        <div id="membersContainer"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:1rem;">
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            นำเข้าไฟล์ข้อมูลกลุ่ม (.json)
+            <input type="file" accept=".json" style="display:none;" onchange="importGroupJson(event)">
+          </label>
+          <button type="button" class="btn btn-primary" onclick="switchTab('tab-worksheet', document.querySelector('[data-tab=tab-worksheet]'))">ขั้นตอนถัดไป : ทำใบงานกิจกรรมกลุ่ม →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: กรอกใบงานกิจกรรม -->
+    <section id="tab-worksheet" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">ใบงานกิจกรรมที่ 1 : ถอดบทเรียนและออกแบบแนวคิดการสื่อสารการเกษตร</h2>
+            <p class="card-desc">พิมพ์คำตอบจากการระดมสมองของกลุ่ม ช่องพิมพ์ขยายขนาดอัตโนมัติตามเนื้อหาที่เขียน</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('tab-lesson', document.querySelector('[data-tab=tab-lesson]'))">กลับไปอ่านเปเปอร์</button>
+          </div>
+        </div>
+
+        <div class="ws-item">
+          <div class="ws-q-title">ข้อที่ 1. สรุปสาระสำคัญและจุดเปลี่ยนของการส่งเสริมการเกษตรจากบทความวิชาการที่อ่าน</div>
+          <div class="ws-q-guide">แนวทางตอบ: บทความชี้ให้เห็นว่าเทคโนโลยีสารสนเทศและสื่อดิจิทัลเข้ามาเปลี่ยนแปลงวิธีการทำงานของนักส่งเสริมการเกษตรและการเข้าถึงความรู้ของเกษตรกรอย่างไรบ้าง</div>
+          <textarea id="ans1" class="form-textarea auto-expand" placeholder="พิมพ์คำตอบของกลุ่มที่นี่..." oninput="handleAnswerInput(this)"></textarea>
+          <div class="ws-meta-row">
+            <span>เชื่อมโยงเกณฑ์รูบริกด้านที่ 2 (3 คะแนน)</span>
+            <span id="count-ans1">0 ตัวอักษร</span>
+          </div>
+        </div>
+
+        <div class="ws-item">
+          <div class="ws-q-title">ข้อที่ 2. วิเคราะห์อุปสรรคและช่องว่างทางดิจิทัล (Digital Divide) ของเกษตรกรรายย่อย</div>
+          <div class="ws-q-guide">แนวทางตอบ: จากกรณีศึกษาในบทความและประสบการณ์ของสมาชิกในกลุ่ม เกษตรกรรายย่อยในพื้นที่ชนบทยังพบข้อจำกัดอะไรบ้างในการใช้งานคอมพิวเตอร์ อินเทอร์เน็ต หรือแอปพลิเคชันทางการเกษตร</div>
+          <textarea id="ans2" class="form-textarea auto-expand" placeholder="พิมพ์คำตอบของกลุ่มที่นี่..." oninput="handleAnswerInput(this)"></textarea>
+          <div class="ws-meta-row">
+            <span>เชื่อมโยงเกณฑ์รูบริกด้านที่ 2 และ 3</span>
+            <span id="count-ans2">0 ตัวอักษร</span>
+          </div>
+        </div>
+
+        <div class="ws-item">
+          <div class="ws-q-title">ข้อที่ 3. ออกแบบแนวคิดเครื่องมือหรือสื่อดิจิทัลเพื่อแก้ปัญหาให้เกษตรกร (1 แนวคิดของกลุ่ม)</div>
+          <div class="ws-q-guide">แนวทางตอบ: หากกลุ่มของนักศึกษาต้องพัฒนาเครื่องมือสื่อสารหรือเว็บแอปขนาดเล็ก 1 อย่าง เพื่อช่วยเกษตรกรตามประเด็นที่กลุ่มสนใจ จะออกแบบให้ทำหน้าที่อะไร ใครเป็นผู้ใช้หลัก และมีจุดเด่นที่ทำให้เกษตรกรใช้งานได้ง่ายอย่างไร</div>
+          <textarea id="ans3" class="form-textarea auto-expand" placeholder="พิมพ์คำตอบของกลุ่มที่นี่..." oninput="handleAnswerInput(this)"></textarea>
+          <div class="ws-meta-row">
+            <span>เชื่อมโยงเกณฑ์รูบริกด้านที่ 3 (3 คะแนน)</span>
+            <span id="count-ans3">0 ตัวอักษร</span>
+          </div>
+        </div>
+
+        <div class="ws-item">
+          <div class="ws-q-title">ข้อที่ 4. การแบ่งหน้าที่และความร่วมมือภายในกลุ่มสำหรับการเรียนรู้ในคาบนี้</div>
+          <div class="ws-q-guide">แนวทางตอบ: สมาชิกแต่ละคนในกลุ่มมีส่วนร่วมในการอ่านบทความ วิเคราะห์ประเด็น และเรียบเรียงใบงานครั้งนี้อย่างไรบ้าง</div>
+          <textarea id="ans4" class="form-textarea auto-expand" placeholder="พิมพ์คำตอบของกลุ่มที่นี่..." oninput="handleAnswerInput(this)"></textarea>
+          <div class="ws-meta-row">
+            <span>เชื่อมโยงเกณฑ์รูบริกด้านที่ 1 และ 4</span>
+            <span id="count-ans4">0 ตัวอักษร</span>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:1rem;">
+          <button type="button" class="btn btn-danger-outline btn-sm" onclick="clearAllConfirm()">ล้างข้อมูลทั้งหมดเพื่อเริ่มใหม่</button>
+          <button type="button" class="btn btn-primary" onclick="switchTab('tab-submit', document.querySelector('[data-tab=tab-submit]'))">ขั้นตอนถัดไป : ตรวจเกณฑ์คะแนน พิมพ์ PDF & ส่งงาน →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: เกณฑ์รูบริก พิมพ์ PDF และส่ง Google Form -->
+    <section id="tab-submit" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">เกณฑ์การให้คะแนน (Scoring Rubric) การพิมพ์ PDF และการส่งงานกลุ่ม</h2>
+            <p class="card-desc">ตรวจสอบความเรียบร้อยตามเกณฑ์ด้านล่าง สามารถคลิกประเมินคะแนนเบื้องต้น แล้วกดพิมพ์ PDF เพื่อส่งใน Google Form</p>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">ประเด็นการประเมิน</th>
+                <th style="width:20.5%;">ดีมาก (ระดับ 4)</th>
+                <th style="width:20.5%;">ดี (ระดับ 3)</th>
+                <th style="width:20.5%;">พอใช้ (ระดับ 2)</th>
+                <th style="width:20.5%;">ควรปรับปรุง (ระดับ 1)</th>
+              </tr>
+            </thead>
+            <tbody id="rubricTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="score-summary-box">
+          <div>
+            <strong style="color:var(--su-green-dark); font-size:1.02rem;">คะแนนรวมตามเกณฑ์รูบริก : <span id="rubricTotalScore">0.0</span> / 10 คะแนน</strong>
+            <p style="font-size:0.86rem; color:var(--text-sub);">คลิกเลือกช่องระดับคะแนนในตารางด้านบนเพื่อประเมินตนเองหรือให้ผู้สอนบันทึกคะแนน</p>
+          </div>
+          <div style="min-width:260px; flex:1; max-width:420px;">
+            <input type="text" id="teacherNote" class="form-input" placeholder="ข้อเสนอแนะเพิ่มเติมจากอาจารย์ผู้สอน (ถ้ามี)" oninput="saveAllData()">
+          </div>
+        </div>
+
+        <div style="margin-top:1.25rem; background:#f8faf9; border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+          <h3 style="font-size:1.02rem; color:var(--su-green-dark); margin-bottom:0.4rem;">ขั้นตอนการส่งใบงานกลุ่ม (ทำได้ใน 2 ขั้นตอน)</h3>
+          <ol style="padding-left:1.35rem; font-size:0.93rem; color:var(--text-main); margin-bottom:0.95rem;">
+            <li>กดปุ่ม <strong>"พิมพ์ใบงาน / บันทึกเป็นไฟล์ PDF"</strong> แล้วเลือกปลายทางเครื่องพิมพ์เป็น <strong>บันทึกเป็น PDF (Save as PDF)</strong> ตั้งชื่อไฟล์เป็นรหัสกลุ่ม เช่น <code>Group1_713106.pdf</code></li>
+            <li>กดปุ่ม <strong>"เปิด Google Form ส่งงานกลุ่ม"</strong> กรอกข้อมูลกลุ่มและอัปโหลดไฟล์ PDF ที่บันทึกไว้ (ส่งตัวแทนกลุ่มเพียง 1 ชุดต่อกลุ่ม)</li>
+          </ol>
+
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" onclick="printWorksheet()">1. พิมพ์ใบงาน / บันทึกเป็นไฟล์ PDF</button>
+            <a id="googleFormBtn" href="https://docs.google.com/forms/" target="_blank" rel="noopener" class="btn btn-gold" onclick="return handleOpenForm(event)">2. เปิด Google Form ส่งงานกลุ่ม ↗</a>
+            <button type="button" class="btn btn-outline" onclick="copySummaryClipboard()">คัดลอกข้อความสรุปผลงานกลุ่ม</button>
+          </div>
+          <p id="formLinkHint" style="font-size:0.84rem; color:var(--text-sub); margin-top:0.55rem;"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Official Printable A4 Document Layout -->
+  <div class="print-sheet" id="printSheetArea"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    // 1. คลังบทความวิชาการไทย (ผู้สอนเลือกสลับได้ และเพิ่มใหม่ได้ทันทีในแอป)
+    const defaultPapers = [
+      {
+        id: "paper-wk1",
+        title: "สัปดาห์ที่ 1 (หลัก) : สื่อสังคมออนไลน์กับการส่งเสริมการเกษตร 4.0",
+        citation: "วารสารศิลปการจัดการ ปีที่ 9 ฉบับที่ 4 หน้า 41–53 (พ.ศ. 2568) | ฐานข้อมูลวารสารวิชาการไทย (TCI)",
+        url: "https://so04.tci-thaijo.org/index.php/jam",
+        abstract: "บทความวิชาการนี้สังเคราะห์บทบาทของเทคโนโลยีสารสนเทศและสื่อสังคมออนไลน์ในการขับเคลื่อนงานส่งเสริมการเกษตรยุค 4.0 โดยชี้ให้เห็นการเปลี่ยนผ่านจากการถ่ายทอดความรู้แบบทางเดียวในห้องประชุม สู่การสร้างเครือข่ายการสื่อสารสองทางที่เชื่อมโยงนักส่งเสริมการเกษตร เกษตรกร แหล่งข้อมูลวิชาการ และตลาดสินค้าเกษตรเข้าด้วยกันอย่างรวดเร็ว",
+        keyPoints: [
+          "การเปลี่ยนแปลงบทบาทนักส่งเสริมการเกษตร: ต้องทำหน้าที่เป็นตัวกลางคัดกรองและแปลงข้อมูลวิชาการให้กลายเป็นสื่อดิจิทัลที่เข้าใจง่ายและนำไปปฏิบัติได้จริง",
+          "การใช้ประโยชน์จากสื่อดิจิทัล: ช่วยลดระยะเวลาและค่าใช้จ่ายในการเดินทางติดต่อสื่อสาร สามารถแจ้งเตือนภัยธรรมชาติ โรคระบาดพืช และข้อมูลราคาตลาดได้ทันท่วงที",
+          "ข้อจำกัดและความท้าทายภาคสนาม (Digital Divide): เกษตรกรรายย่อยจำนวนมากยังมีข้อจำกัดด้านทักษะการใช้เทคโนโลยี ต้นทุนอุปกรณ์ และความซับซ้อนของโปรแกรม",
+          "แนวทางการออกแบบเครื่องมือสำหรับเกษตรกร: ต้องเน้นความเรียบง่าย ใช้งานผ่านสมาร์ตโฟนได้สะดวก ตัวอักษรชัดเจน และไม่มีค่าใช้จ่ายแอบแฝง"
+        ],
+        discussionPrompt: "ชวนคิดในห้องเรียน: จากข้อจำกัดเรื่องช่องว่างทางดิจิทัลของเกษตรกรรายย่อย นักศึกษาในฐานะนักส่งเสริมการเกษตรรุ่นใหม่จะออกแบบเครื่องมือสื่อสารอย่างไรให้เกษตรกรหยิบมือถือขึ้นมาใช้ได้โดยไม่รู้สึกยุ่งยาก"
+      },
+      {
+        id: "paper-wk2",
+        title: "สัปดาห์ที่ 2 (เสริม) : การจัดทำระบบฐานข้อมูลเกษตรกรผู้ผลิตมะม่วงที่บูรณาการกับฐานข้อมูลระดับพื้นที่",
+        citation: "จัดการ หาญบาง, ดาเรศ วีระพันธ์ และ ธรรมรัตน์ สิมะโรจ (2565). วารสารวิชาการศิลปศาสตร์ประยุกต์, 15(2), 1–14.",
+        url: "https://so01.tci-thaijo.org/index.php/faakmutnb/article/view/249559",
+        abstract: "งานวิจัยนี้ศึกษาการจัดทำระบบฐานข้อมูลเกษตรกรผู้ผลิตมะม่วงร่วมกับข้อมูลเชิงพื้นที่ เพื่อแก้ปัญหาข้อมูลเกษตรกรกระจัดกระจายและไม่เป็นปัจจุบัน ทำให้หน่วยงานส่งเสริมการเกษตรสามารถวางแผนการผลิต คาดการณ์ผลผลิต และบริหารจัดการพื้นที่เพาะปลูกได้อย่างเป็นระบบมากขึ้น",
+        keyPoints: [
+          "โครงสร้างชุดข้อมูลเกษตรกรที่สำคัญ: ประกอบด้วยข้อมูลพื้นฐานผู้ผลิต พิกัดและขนาดพื้นที่แปลงปลูก พันธุ์พืช ช่วงเวลาให้ผลผลิต และมาตรฐานการผลิต",
+          "ปัญหาของข้อมูลแบบเดิม: การเก็บข้อมูลบนกระดาษหรือไฟล์ที่ไม่มีมาตรฐานเดียวกันทำให้ค้นหายากและเกิดความคลาดเคลื่อนสูง",
+          "ประโยชน์ต่อการส่งเสริมการเกษตร: ข้อมูลที่ถูกต้องและเป็นปัจจุบันช่วยให้วางแผนจัดสรรทรัพยากรและเชื่อมโยงตลาดได้แม่นยำ"
+        ],
+        discussionPrompt: "ชวนคิดในห้องเรียน: หากต้องออกแบบแบบฟอร์มเก็บข้อมูลเกษตรกรในพื้นที่จังหวัดเพชรบุรี ควรเลือกเก็บข้อมูลหัวข้อใดบ้างที่จำเป็นต่อการทำงานจริง"
+      },
+      {
+        id: "paper-wk2b",
+        title: "สัปดาห์ที่ 2 (เสริม) : ปัจจัยที่ส่งผลต่อการใช้งานสมุดทะเบียนเกษตรกรดิจิทัลของเกษตรกร",
+        citation: "สาลินี อยู่สุข, เบญจมาศ อยู่ประเสริฐ และ พลสราญ สราญรมย์ (2568). วารสารแก่นเกษตร, 53(3), 636–647.",
+        url: "https://li01.tci-thaijo.org/index.php/agkasetkaj/article/view/265736",
+        abstract: "การศึกษาปัจจัยที่มีผลต่อการใช้งานสมุดทะเบียนเกษตรกรดิจิทัล (Farmbook) ของเกษตรกร พบว่าปัจจัยด้านการรับรู้ถึงความง่ายในการใช้งานและการรับรู้ถึงประโยชน์ที่ได้รับ ส่งผลอย่างมีนัยสำคัญต่อพฤติกรรมการใช้งานจริงของเกษตรกรในพื้นที่",
+        keyPoints: [
+          "ความง่ายในการใช้งาน (Perceived Ease of Use) เป็นหัวใจสำคัญที่ทำให้เกษตรกรเปิดใจยอมรับเทคโนโลยีดิจิทัล",
+          "ข้อจำกัดด้านรายได้และทักษะพื้นฐานทางดิจิทัลยังคงเป็นอุปสรรคที่เจ้าหน้าที่ส่งเสริมการเกษตรต้องเข้าไปช่วยเป็นพี่เลี้ยง",
+          "การออกแบบระบบที่ดีควรลดขั้นตอนการกรอกข้อมูลที่ซ้ำซ้อนและใช้เมนูที่ชัดเจน"
+        ],
+        discussionPrompt: "ชวนคิดในห้องเรียน: ทำไมแอปพลิเคชันที่หน่วยงานพัฒนาขึ้นบางระบบจึงไม่ถูกใช้งานต่อเนื่องในระดับพื้นที่ และนักส่งเสริมการเกษตรจะมีบทบาทช่วยแก้ไขอย่างไร"
+      }
+    ];
+
+    // 2. ข้อมูลเกณฑ์รูบริก (รวม 10 คะแนน)
+    const rubricCriteria = [
+      {
+        id: "r1",
+        name: "1. ความครบถ้วนของข้อมูลกลุ่มและการแบ่งหน้าที่",
+        maxScore: 2,
+        levels: [
+          { level: 4, score: 2.0, desc: "ระบุชื่อกลุ่ม ประเด็นที่สนใจ รายชื่อ รหัสนิสิต และบทบาทสมาชิก 3–4 คนครบถ้วนชัดเจน" },
+          { level: 3, score: 1.5, desc: "ข้อมูลสมาชิกครบถ้วน แต่ระบุบทบาทหน้าที่ของสมาชิกบางคนยังไม่ชัดเจน" },
+          { level: 2, score: 1.0, desc: "กรอกข้อมูลสมาชิกหรือรหัสนิสิตไม่ครบถ้วนบางรายการ" },
+          { level: 1, score: 0.5, desc: "ข้อมูลกลุ่มไม่สมบูรณ์ ขาดรายละเอียดสำคัญหลายส่วน" }
+        ]
+      },
+      {
+        id: "r2",
+        name: "2. การจับประเด็นและวิเคราะห์สาระจากบทความวิชาการ",
+        maxScore: 3,
+        levels: [
+          { level: 4, score: 3.0, desc: "สรุปสาระสำคัญและวิเคราะห์ปัจจัยจากบทความได้ถูกต้อง ครบถ้วน และเรียบเรียงด้วยภาษาของตนเองอย่างสละสลวย" },
+          { level: 3, score: 2.25, desc: "สรุปประเด็นหลักจากบทความได้ถูกต้อง แต่การวิเคราะห์เชื่อมโยงยังค่อนข้างสั้น" },
+          { level: 2, score: 1.5, desc: "จับประเด็นได้เพียงบางส่วน หรือคัดลอกข้อความจากบทความมาโดยไม่ได้เรียบเรียงใหม่" },
+          { level: 1, score: 0.75, desc: "สรุปไม่ตรงประเด็นของบทความวิชาการที่กำหนด" }
+        ]
+      },
+      {
+        id: "r3",
+        name: "3. การเชื่อมโยงสู่บริบทเกษตรกรและการออกแบบแนวคิด",
+        maxScore: 3,
+        levels: [
+          { level: 4, score: 3.0, desc: "วิเคราะห์ปัญหาเกษตรกรได้ตรงจุด และเสนอแนวคิดเครื่องมือสื่อสารที่ใช้งานง่าย เหมาะสมกับพื้นที่จริง" },
+          { level: 3, score: 2.25, desc: "เสนอแนวคิดเครื่องมือสื่อสารได้ชัดเจน แต่ยังขาดรายละเอียดด้านความสะดวกในการใช้งานของเกษตรกร" },
+          { level: 2, score: 1.5, desc: "เสนอแนวคิดกว้างๆ ยังไม่เชื่อมโยงกับข้อจำกัดของเกษตรกรรายย่อย" },
+          { level: 1, score: 0.75, desc: "ไม่ปรากฏการเชื่อมโยงสู่การประยุกต์ใช้ในงานส่งเสริมการเกษตร" }
+        ]
+      },
+      {
+        id: "r4",
+        name: "4. ความเรียบร้อยของภาษา การเรียบเรียง และการส่งงาน",
+        maxScore: 2,
+        levels: [
+          { level: 4, score: 2.0, desc: "ใช้ภาษาไทยถูกต้อง สื่อสารเข้าใจง่าย จัดรูปแบบเป็นระเบียบ และส่งงานครบถ้วนตรงเวลา" },
+          { level: 3, score: 1.5, desc: "การเรียบเรียงชัดเจนดี มีคำสะกดคลาดเคลื่อนเล็กน้อย ส่งงานตรงเวลา" },
+          { level: 2, score: 1.0, desc: "การเรียบเรียงยังไม่ต่อเนื่อง มีคำผิดหลายจุด" },
+          { level: 1, score: 0.5, desc: "ไม่ตรวจทานความเรียบร้อยของภาษาและรูปแบบเอกสาร" }
+        ]
+      }
+    ];
+
+    const roleOptions = [
+      "หัวหน้ากลุ่มและประสานงาน",
+      "สืบค้นและสกัดสาระจากเปเปอร์",
+      "ออกแบบแนวคิดและเรียบเรียงคำตอบ",
+      "ตรวจสอบความถูกต้องและจัดส่งไฟล์"
+    ];
+
+    const STORAGE_KEY = "su_713106_wk1_pwa_v1";
+    let appState = {
+      selectedPaperId: "paper-wk1",
+      customPapers: [],
+      googleFormUrl: "",
+      printSpace: "140px",
+      groupNumber: "",
+      groupTopic: "",
+      members: [
+        { name: "", studentId: "", role: roleOptions[0] },
+        { name: "", studentId: "", role: roleOptions[1] },
+        { name: "", studentId: "", role: roleOptions[2] },
+        { name: "", studentId: "", role: roleOptions[3] }
+      ],
+      answers: { ans1: "", ans2: "", ans3: "", ans4: "" },
+      rubricScores: { r1: 0, r2: 0, r3: 0, r4: 0 },
+      teacherNote: ""
+    };
+
+    // โหลดข้อมูลที่บันทึกไว้
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            answers: { ...appState.answers, ...(parsed.answers || {}) },
+            rubricScores: { ...appState.rubricScores, ...(parsed.rubricScores || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn("Unable to read localStorage", e);
+      }
+    }
+
+    function saveAllData() {
+      appState.groupNumber = document.getElementById("groupNumber").value;
+      appState.groupTopic = document.getElementById("groupTopic").value;
+      appState.teacherNote = document.getElementById("teacherNote").value;
+
+      for (let i = 0; i < 4; i++) {
+        const nEl = document.getElementById(`m-name-${i}`);
+        const idEl = document.getElementById(`m-id-${i}`);
+        const rEl = document.getElementById(`m-role-${i}`);
+        if (nEl && idEl && rEl) {
+          appState.members[i] = {
+            name: nEl.value,
+            studentId: idEl.value,
+            role: rEl.value
+          };
+        }
+      }
+
+      ["ans1", "ans2", "ans3", "ans4"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) appState.answers[id] = el.value;
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+
+      updateStatusStrip();
+    }
+
+    function saveInstructorConfig() {
+      appState.googleFormUrl = document.getElementById("cfgFormUrl").value.trim();
+      appState.printSpace = document.getElementById("cfgPrintSpace").value;
+      document.documentElement.style.setProperty("--print-box-min-height", appState.printSpace);
+      updateFormLinkDisplay();
+      saveAllData();
+    }
+
+    function updateFormLinkDisplay() {
+      const btn = document.getElementById("googleFormBtn");
+      const hint = document.getElementById("formLinkHint");
+      if (appState.googleFormUrl) {
+        btn.href = appState.googleFormUrl;
+        hint.textContent = "ลิงก์ส่งงานปัจจุบัน: " + appState.googleFormUrl;
+      } else {
+        btn.href = "https://docs.google.com/forms/";
+        hint.textContent = "หมายเหตุ: อาจารย์สามารถวางลิงก์ Google Form เฉพาะของรายวิชาได้ที่ปุ่ม 'ตั้งค่าผู้สอน' มุมขวาบน";
+      }
+    }
+
+    function handleOpenForm(e) {
+      if (!appState.googleFormUrl) {
+        showToast("ยังไม่ได้ระบุลิงก์ Google Form เฉพาะของวิชา ระบบกำลังเปิดหน้า Google Forms");
+      }
+      return true;
+    }
+
+    // สร้างรายการตัวเลือกบทความ
+    function populatePaperSelector() {
+      const selector = document.getElementById("paperSelector");
+      selector.innerHTML = "";
+      const allPapers = [...defaultPapers, ...(appState.customPapers || [])];
+      allPapers.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.title;
+        if (p.id === appState.selectedPaperId) opt.selected = true;
+        selector.appendChild(opt);
+      });
+      renderSelectedPaper();
+    }
+
+    function renderSelectedPaper() {
+      const selector = document.getElementById("paperSelector");
+      appState.selectedPaperId = selector.value;
+      const allPapers = [...defaultPapers, ...(appState.customPapers || [])];
+      const paper = allPapers.find(p => p.id === appState.selectedPaperId) || allPapers[0];
+
+      const extLink = document.getElementById("paperExternalLink");
+      if (paper.url) {
+        extLink.href = paper.url;
+        extLink.style.display = "inline-flex";
+      } else {
+        extLink.style.display = "none";
+      }
+
+      const box = document.getElementById("paperReaderBox");
+      const pointsHtml = (paper.keyPoints && paper.keyPoints.length)
+        ? `<div class="paper-section-title">สาระสำคัญที่สกัดเพื่อใช้ประกอบการเรียนรู้</div>
+           <ul class="paper-list">${paper.keyPoints.map(pt => `<li>${escapeHtml(pt)}</li>`).join("")}</ul>`
+        : "";
+
+      const promptHtml = paper.discussionPrompt
+        ? `<div style="margin-top:1.1rem; background:var(--su-green-soft); padding:0.85rem 1rem; border-radius:8px; color:var(--su-green-dark); font-weight:600;">
+             ${escapeHtml(paper.discussionPrompt)}
+           </div>`
+        : "";
+
+      box.innerHTML = `
+        <h4 style="font-size:1.12rem; color:var(--su-green-dark); margin-bottom:0.45rem;">${escapeHtml(paper.title)}</h4>
+        <div class="paper-meta"><strong>ข้อมูลอ้างอิง :</strong> ${escapeHtml(paper.citation || "เอกสารประกอบการสอน")}</div>
+        <div class="paper-section-title">บทคัดย่อ / ภาพรวมเนื้อหา</div>
+        <p style="white-space:pre-line;">${escapeHtml(paper.abstract)}</p>
+        ${pointsHtml}
+        ${promptHtml}
+      `;
+      saveAllData();
+    }
+
+    function addCustomPaper() {
+      const title = document.getElementById("customPaperTitle").value.trim();
+      const url = document.getElementById("customPaperUrl").value.trim();
+      const body = document.getElementById("customPaperBody").value.trim();
+      if (!title || !body) {
+        showToast("กรุณากรอกชื่อบทความและเนื้อหาสรุปก่อนเพิ่มรายการ");
+        return;
+      }
+      const newId = "custom-" + Date.now();
+      appState.customPapers.push({
+        id: newId,
+        title: "บทความเพิ่มเติม : " + title,
+        citation: "เพิ่มโดยอาจารย์ผู้สอนสำหรับประกอบการเรียนในคาบ",
+        url: url,
+        abstract: body,
+        keyPoints: [],
+        discussionPrompt: ""
+      });
+      appState.selectedPaperId = newId;
+      document.getElementById("customPaperTitle").value = "";
+      document.getElementById("customPaperUrl").value = "";
+      document.getElementById("customPaperBody").value = "";
+      populatePaperSelector();
+      showToast("เพิ่มบทความใหม่เข้าในตัวเลือกเรียบร้อยแล้ว");
+    }
+
+    // สร้างฟอร์มสมาชิกกลุ่ม 4 คน
+    function renderMemberInputs() {
+      const container = document.getElementById("membersContainer");
+      container.innerHTML = "";
+      for (let i = 0; i < 4; i++) {
+        const m = appState.members[i] || { name: "", studentId: "", role: roleOptions[i] };
+        const reqBadge = i < 3 ? '<span style="color:#b91c1c; font-size:0.82rem;">* จำเป็น</span>' : '<span style="color:var(--text-sub); font-size:0.82rem;">(คนที่ 4 หากกลุ่มมี 4 คน)</span>';
+        const div = document.createElement("div");
+        div.className = "member-card";
+        div.innerHTML = `
+          <div class="member-header">
+            <span>สมาชิกคนที่ ${i + 1}</span>
+            ${reqBadge}
+          </div>
+          <div class="member-grid">
+            <div>
+              <label class="field-label" style="font-size:0.84rem;">คำนำหน้า-ชื่อ-นามสกุล</label>
+              <input type="text" id="m-name-${i}" class="form-input" placeholder="เช่น นายสมชาย ใจดี" value="${escapeAttr(m.name)}" oninput="saveAllData()">
+            </div>
+            <div>
+              <label class="field-label" style="font-size:0.84rem;">รหัสนักศึกษา</label>
+              <input type="text" id="m-id-${i}" class="form-input" placeholder="เช่น 691310xxx" value="${escapeAttr(m.studentId)}" oninput="saveAllData()">
+            </div>
+            <div>
+              <label class="field-label" style="font-size:0.84rem;">บทบาทในกลุ่ม</label>
+              <select id="m-role-${i}" class="form-select" onchange="saveAllData()">
+                ${roleOptions.map(r => `<option value="${r}" ${m.role === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      }
+    }
+
+    // สร้างตารางรูบริกแบบคลิกเลือกให้คะแนนได้
+    function renderRubricTable() {
+      const tbody = document.getElementById("rubricTableBody");
+      tbody.innerHTML = "";
+      rubricCriteria.forEach(crit => {
+        const tr = document.createElement("tr");
+        const selectedVal = Number(appState.rubricScores[crit.id] || 0);
+        let cellsHtml = `<td><strong>${crit.name}</strong><div style="font-size:0.82rem; color:var(--su-green); margin-top:0.25rem;">เต็ม ${crit.maxScore} คะแนน</div></td>`;
+        crit.levels.forEach(lv => {
+          const isSel = selectedVal === lv.score;
+          cellsHtml += `
+            <td class="rubric-cell ${isSel ? "selected" : ""}" onclick="selectRubricScore('${crit.id}', ${lv.score})">
+              <div style="font-weight:700; color:var(--su-green-dark); margin-bottom:0.2rem;">${lv.score} คะแนน</div>
+              <div>${lv.desc}</div>
+            </td>
+          `;
+        });
+        tr.innerHTML = cellsHtml;
+        tbody.appendChild(tr);
+      });
+      updateRubricTotal();
+    }
+
+    function selectRubricScore(critId, score) {
+      appState.rubricScores[critId] = (appState.rubricScores[critId] === score) ? 0 : score;
+      renderRubricTable();
+      saveAllData();
+    }
+
+    function updateRubricTotal() {
+      const total = Object.values(appState.rubricScores).reduce((sum, v) => sum + Number(v || 0), 0);
+      document.getElementById("rubricTotalScore").textContent = total.toFixed(2).replace(/\.00$/, ".0");
+    }
+
+    // ขยายความสูงช่องพิมพ์อัตโนมัติ
+    function handleAnswerInput(el) {
+      autoResizeTextarea(el);
+      const countEl = document.getElementById("count-" + el.id);
+      if (countEl) countEl.textContent = el.value.trim().length + " ตัวอักษร";
+      saveAllData();
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = "auto";
+      el.style.height = Math.max(115, el.scrollHeight + 4) + "px";
+    }
+
+    function updateStatusStrip() {
+      const grp = appState.groupNumber.trim();
+      document.getElementById("statusGroupLabel").textContent = grp ? grp : "กลุ่มที่ยังไม่ได้ระบุชื่อ";
+
+      // คำนวณความคืบหน้า (ข้อมูลกลุ่ม + สมาชิกอย่างน้อย 3 คน + คำตอบ 4 ข้อ)
+      let donePoints = 0;
+      const totalPoints = 9;
+      if (appState.groupNumber.trim()) donePoints++;
+      if (appState.groupTopic.trim()) donePoints++;
+      const validMembers = appState.members.filter(m => m.name.trim() && m.studentId.trim()).length;
+      donePoints += Math.min(3, validMembers);
+      ["ans1", "ans2", "ans3", "ans4"].forEach(id => {
+        if ((appState.answers[id] || "").trim().length >= 10) donePoints++;
+      });
+
+      const pct = Math.round((donePoints / totalPoints) * 100);
+      document.getElementById("progressText").textContent = `ความคืบหน้า ${pct}%`;
+      document.getElementById("progressFill").style.width = pct + "%";
+    }
+
+    // สร้างหน้าจัดพิมพ์ A4 PDF
+    function buildPrintDocument() {
+      const allPapers = [...defaultPapers, ...(appState.customPapers || [])];
+      const paper = allPapers.find(p => p.id === appState.selectedPaperId) || allPapers[0];
+      const activeMembers = appState.members.filter(m => m.name.trim() || m.studentId.trim());
+      const displayMembers = activeMembers.length > 0 ? activeMembers : appState.members;
+
+      const memberRows = displayMembers.map((m, idx) => `
+        <tr>
+          <td style="text-align:center; width:45px;">${idx + 1}</td>
+          <td>${escapeHtml(m.name) || "&nbsp;"}</td>
+          <td style="width:130px; text-align:center;">${escapeHtml(m.studentId) || "&nbsp;"}</td>
+          <td style="width:210px;">${escapeHtml(m.role)}</td>
+        </tr>
+      `).join("");
+
+      const questions = [
+        { title: "ข้อที่ 1. สรุปสาระสำคัญและจุดเปลี่ยนของการส่งเสริมการเกษตรจากบทความวิชาการที่อ่าน", val: appState.answers.ans1 },
+        { title: "ข้อที่ 2. วิเคราะห์อุปสรรคและช่องว่างทางดิจิทัล (Digital Divide) ของเกษตรกรรายย่อย", val: appState.answers.ans2 },
+        { title: "ข้อที่ 3. ออกแบบแนวคิดเครื่องมือหรือสื่อดิจิทัลเพื่อแก้ปัญหาให้เกษตรกร (1 แนวคิดของกลุ่ม)", val: appState.answers.ans3 },
+        { title: "ข้อที่ 4. การแบ่งหน้าที่และความร่วมมือภายในกลุ่มสำหรับการเรียนรู้ในคาบนี้", val: appState.answers.ans4 }
+      ];
+
+      const questionsHtml = questions.map(q => {
+        const hasText = (q.val || "").trim().length > 0;
+        return `
+          <div class="print-q-block">
+            <div class="print-q-title">${q.title}</div>
+            <div class="print-answer-box ${hasText ? "" : "empty-lines"}">${hasText ? escapeHtml(q.val) : ""}</div>
+          </div>
+        `;
+      }).join("");
+
+      const totalRubric = Object.values(appState.rubricScores).reduce((sum, v) => sum + Number(v || 0), 0);
+      const rubricRows = rubricCriteria.map(crit => {
+        const sc = Number(appState.rubricScores[crit.id] || 0);
+        return `
+          <tr>
+            <td>${crit.name}</td>
+            <td style="text-align:center; width:85px;">${crit.maxScore}</td>
+            <td style="text-align:center; width:95px;">${sc > 0 ? sc : ""}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("printSheetArea").innerHTML = `
+        <div class="print-header">
+          <h1>ใบงานกิจกรรมกลุ่ม สัปดาห์ที่ 1</h1>
+          <p>รายวิชา 713106-167 คอมพิวเตอร์และเทคโนโลยีสารสนเทศเพื่อการสื่อสารทางการเกษตร (ภาคการศึกษา 2/2569)</p>
+          <p>สาขาวิชาภาวะผู้นำและการสื่อสารทางการเกษตร คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</p>
+        </div>
+
+        <table class="print-meta-table">
+          <tr>
+            <th style="width:140px;">กลุ่มที่ / ชื่อกลุ่ม</th>
+            <td>${escapeHtml(appState.groupNumber) || "......................................................"}</td>
+            <th style="width:140px;">วันที่ทำกิจกรรม</th>
+            <td style="width:150px;">${new Date().toLocaleDateString("th-TH", { year: "numeric", month: "short", day: "numeric" })}</td>
+          </tr>
+          <tr>
+            <th>ประเด็นที่สนใจ</th>
+            <td colspan="3">${escapeHtml(appState.groupTopic) || "...................................................................................................."}</td>
+          </tr>
+          <tr>
+            <th>บทความที่ศึกษา</th>
+            <td colspan="3">${escapeHtml(paper.title)}</td>
+          </tr>
+        </table>
+
+        <table class="print-meta-table">
+          <thead>
+            <tr>
+              <th style="text-align:center;">ที่</th>
+              <th>ชื่อ-นามสกุล สมาชิกกลุ่ม</th>
+              <th style="text-align:center;">รหัสนักศึกษา</th>
+              <th>บทบาทหน้าที่ในกลุ่ม</th>
+            </tr>
+          </thead>
+          <tbody>${memberRows}</tbody>
+        </table>
+
+        ${questionsHtml}
+
+        <table class="print-rubric-table">
+          <thead>
+            <tr>
+              <th>เกณฑ์การประเมินผลใบงาน (Scoring Rubric)</th>
+              <th style="text-align:center;">คะแนนเต็ม</th>
+              <th style="text-align:center;">คะแนนที่ได้</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rubricRows}
+            <tr>
+              <th style="text-align:right;">รวมคะแนนทั้งหมด</th>
+              <th style="text-align:center;">10</th>
+              <th style="text-align:center;">${totalRubric > 0 ? totalRubric.toFixed(2).replace(/\.00$/, ".0") : ""}</th>
+            </tr>
+            <tr>
+              <td colspan="3"><strong>ข้อเสนอแนะจากผู้สอน :</strong> ${escapeHtml(appState.teacherNote) || ".................................................................................................................................."}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="print-sign-row">
+          <div>ลงชื่อ .................................................... ตัวแทนกลุ่มส่งงาน</div>
+          <div>ลงชื่อ .................................................... อาจารย์ผู้ตรวจ</div>
+        </div>
+      `;
+    }
+
+    function printWorksheet() {
+      saveAllData();
+      buildPrintDocument();
+      setTimeout(() => window.print(), 120);
+    }
+
+    function copySummaryClipboard() {
+      saveAllData();
+      const membersText = appState.members
+        .filter(m => m.name.trim() || m.studentId.trim())
+        .map((m, i) => `${i + 1}. ${m.name} (${m.studentId}) - ${m.role}`)
+        .join("\n");
+
+      const summary = [
+        `ใบงานที่ 1 รายวิชา 713106-167 มหาวิทยาลัยศิลปากร`,
+        `กลุ่ม: ${appState.groupNumber || "-"}`,
+        `ประเด็นเกษตร: ${appState.groupTopic || "-"}`,
+        `สมาชิกกลุ่ม:\n${membersText || "-"}`,
+        `---`,
+        `1. สรุปสาระสำคัญจากบทความ: ${appState.answers.ans1 || "-"}`,
+        `2. วิเคราะห์ช่องว่างทางดิจิทัล: ${appState.answers.ans2 || "-"}`,
+        `3. แนวคิดเครื่องมือสื่อสารการเกษตร: ${appState.answers.ans3 || "-"}`,
+        `4. การแบ่งหน้าที่ในกลุ่ม: ${appState.answers.ans4 || "-"}`
+      ].join("\n");
+
+      navigator.clipboard.writeText(summary).then(() => {
+        showToast("คัดลอกข้อความสรุปผลงานกลุ่มเรียบร้อยแล้ว");
+      }).catch(() => {
+        showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณากดพิมพ์ PDF แทน");
+      });
+    }
+
+    // สำรองและนำเข้า JSON
+    function exportGroupJson() {
+      saveAllData();
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const safeName = (appState.groupNumber || "group-713106").replace(/[^a-zA-Z0-9ก-๙_-]/g, "_");
+      a.download = `${safeName}.json`;
+      a.click();
+      showToast("ดาวน์โหลดไฟล์สำรองข้อมูลกลุ่มแล้ว");
+    }
+
+    function importGroupJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          appState = { ...appState, ...imported };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          hydrateUI();
+          showToast("นำเข้าข้อมูลกลุ่มสำเร็จแล้ว");
+        } catch (err) {
+          showToast("รูปแบบไฟล์ไม่ถูกต้อง");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllConfirm() {
+      if (confirm("ยืนยันการล้างข้อมูลที่กรอกไว้ทั้งหมดในเครื่องนี้ใช่หรือไม่?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    // Navigation & UI Utilities
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleTeacherDrawer() {
+      document.getElementById("instructorDrawer").classList.toggle("open");
+    }
+
+    let currentFontScale = 1;
+    function changeFontScale(delta) {
+      currentFontScale = Math.min(1.28, Math.max(0.88, currentFontScale + delta));
+      document.documentElement.style.setProperty("--font-scale", currentFontScale.toFixed(2));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastMsg");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    // ตั้งค่า PWA Manifest แบบฝังในตัว (Embedded SVG Icon + Manifest)
+    function initEmbeddedPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#00665c"/><circle cx="96" cy="96" r="68" fill="none" stroke="#b8862d" stroke-width="6"/><text x="96" y="88" font-family="sans-serif" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">713106</text><text x="96" y="124" font-family="sans-serif" font-size="22" fill="#f6e3ba" text-anchor="middle">SU AGRI</text></svg>`;
+      const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+      document.getElementById("pwa-icon").href = iconDataUrl;
+
+      const manifest = {
+        name: "713106-167 สื่อการเรียนรู้และใบงานกลุ่ม ม.ศิลปากร",
+        short_name: "AgriCom 713106",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f6f7f4",
+        theme_color: "#00665c",
+        icons: [
+          { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml" },
+          { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("pwa-manifest").href = URL.createObjectURL(manifestBlob);
+
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    }
+
+    function hydrateUI() {
+      document.getElementById("groupNumber").value = appState.groupNumber || "";
+      document.getElementById("groupTopic").value = appState.groupTopic || "";
+      document.getElementById("teacherNote").value = appState.teacherNote || "";
+      document.getElementById("cfgFormUrl").value = appState.googleFormUrl || "";
+      document.getElementById("cfgPrintSpace").value = appState.printSpace || "140px";
+      document.documentElement.style.setProperty("--print-box-min-height", appState.printSpace || "140px");
+
+      populatePaperSelector();
+      renderMemberInputs();
+      renderRubricTable();
+      updateFormLinkDisplay();
+
+      ["ans1", "ans2", "ans3", "ans4"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = appState.answers[id] || "";
+          autoResizeTextarea(el);
+          const countEl = document.getElementById("count-" + id);
+          if (countEl) countEl.textContent = el.value.trim().length + " ตัวอักษร";
+        }
+      });
+
+      updateStatusStrip();
+    }
+
+    // เริ่มต้นทำงาน
+    loadState();
+    initEmbeddedPWA();
+    hydrateUI();
+  </script>
+</body>
+</html>
